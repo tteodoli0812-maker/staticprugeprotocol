@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STATIC PURGE: PROTOCOL-86 📺</title>
+    <style>
+        :root {
+            --neon-green: #33ff33;
+            --neon-pink: #ff0077;
+            --neon-blue: #00ffff;
+            --phosphor-bg: #0d120d;
+        }
+
+        body {
+            background-color: #050505;
+            color: var(--neon-green);
+            font-family: 'Courier New', Courier, monospace;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; margin: 0; overflow: hidden;
+        }
+
+        /* 📺 프리미엄 아날로그 본체 */
+        .tv-case {
+            position: relative;
+            width: 95%; max-width: 850px;
+            background: linear-gradient(145deg, #222, #050505);
+            padding: 40px 25px;
+            border-radius: 70px / 40px;
+            border: 8px solid #1a1a1a;
+            box-shadow: 0 50px 100px rgba(0,0,0,1), inset 0 0 20px rgba(255,255,255,0.02);
+            z-index: 10;
+        }
+
+        .model-plate {
+            text-align: center; font-size: 0.75rem; letter-spacing: 8px;
+            color: #333; margin-bottom: 15px; font-weight: 900;
+        }
+
+        /* ⌨️ 아날로그 입력 유닛 */
+        .input-unit {
+            position: relative;
+            margin: 0 30px 20px 30px;
+            background: #000;
+            border: 10px solid #151515;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .input-flex { display: flex; position: relative; z-index: 10; }
+
+        input { 
+            flex: 1; background: transparent; border: none;
+            color: var(--neon-green); padding: 15px; font-family: inherit;
+            font-size: 1.2rem; outline: none; text-transform: uppercase;
+            text-shadow: 2px 0 1px rgba(255,0,0,0.5), -2px 0 1px rgba(0,0,255,0.5); /* 색수차 */
+        }
+
+        button { 
+            background: var(--neon-green); color: #000; border: none; padding: 0 25px;
+            font-weight: 900; cursor: pointer; transition: 0.1s;
+        }
+
+        /* 📺 고도화된 CRT 화면 유닛 */
+        .screen-unit {
+            position: relative;
+            background: var(--phosphor-bg);
+            border: 20px solid #111;
+            border-radius: 50px;
+            overflow: hidden;
+            /* 화면 굴곡 및 비네팅 효과 */
+            box-shadow: 
+                inset 0 0 150px rgba(0,0,0,1), 
+                inset 0 0 50px rgba(51, 255, 51, 0.05);
+        }
+
+        /* ⚡ 정전기 노이즈 레이어 */
+        .static-noise {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/b/b1/Static_noise.gif');
+            opacity: 0.07; pointer-events: none; z-index: 2;
+            mix-blend-mode: screen;
+        }
+
+        /* 📺 촘촘한 주사선 및 그릴 효과 */
+        .scanlines {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.4) 50%),
+                linear-gradient(90deg, rgba(255,0,0,0.03), rgba(0,255,0,0.01), rgba(0,0,255,0.03));
+            background-size: 100% 3px, 3px 100%;
+            pointer-events: none; z-index: 4;
+        }
+
+        /* 🎞️ 화면 굴곡(Vignette/Curvature) 레이어 */
+        .screen-glass {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 50%, rgba(0,0,0,0.5) 100%);
+            pointer-events: none; z-index: 5;
+        }
+
+        .game-view { 
+            width: 100%; height: 420px; position: relative; cursor: crosshair; 
+            z-index: 3; filter: blur(0.4px); /* 고전 티비의 부드러움 */
+        }
+
+        /* 👾 버그 디자인 (아날로그 인광 버전) */
+        .bug {
+            position: absolute; padding: 8px 16px; 
+            background: rgba(255, 0, 119, 0.9);
+            color: #fff; font-weight: 900; border: 2px solid #fff;
+            box-shadow: 
+                4px 4px 0 #000, 
+                0 0 15px var(--neon-pink);
+            white-space: nowrap;
+            text-shadow: 2px 0 0 var(--neon-blue);
+            font-size: 0.9rem;
+        }
+
+        /* 💥 폭발 픽셀 */
+        .pixel { position: absolute; width: 6px; height: 6px; pointer-events: none; z-index: 20; box-shadow: 0 0 8px currentColor; }
+
+        .status-bar {
+            position: absolute; top: 15px; left: 15px; font-weight: 900;
+            background: rgba(0,0,0,0.8); padding: 5px 12px;
+            border: 1px solid var(--neon-green); font-size: 0.75rem; z-index: 20;
+            box-shadow: 0 0 10px rgba(51, 255, 51, 0.2);
+        }
+
+        /* 📺 타격 시 화면 흔들림 & 번쩍임 */
+        .hit-flash { animation: flashAnim 0.1s ease-out; }
+        @keyframes flashAnim { 0% { filter: brightness(3) saturate(2); transform: scale(1.01); } 100% { filter: brightness(1) saturate(1); transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <div class="tv-case">
+        <div class="model-plate">HEAVY-DUTY CATHODE RAY TUBE [P-86]</div>
+        
+        <div class="input-unit">
+            <div class="static-noise"></div>
+            <div class="scanlines"></div>
+            <div class="input-flex">
+                <input type="text" id="bugInput" placeholder="TYPE & HOLD ENTER..." spellcheck="false" autocomplete="off">
+                <button id="spawnBtn">EXE</button>
+            </div>
+        </div>
+
+        <div class="screen-unit" id="screen">
+            <div class="static-noise"></div>
+            <div class="scanlines"></div>
+            <div class="screen-glass"></div>
+            
+            <div class="game-view" id="board">
+                <div class="status-bar">
+                    ID: TERMINAL_01 // PURGED: [<span id="score">0</span>]
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const board = document.getElementById('board');
+        const screen = document.getElementById('screen');
+        const input = document.getElementById('bugInput');
+        const spawnBtn = document.getElementById('spawnBtn');
+        const scoreEl = document.getElementById('score');
+        let score = 0;
+
+        function explode(x, y) {
+            const colors = [varStyle('--neon-green'), varStyle('--neon-pink'), '#ffffff'];
+            for(let i=0; i<40; i++) {
+                const p = document.createElement('div');
+                p.className = 'pixel';
+                p.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+                p.style.left = x + 'px'; p.style.top = y + 'px';
+                board.appendChild(p);
+                const angle = Math.random() * Math.PI * 2, speed = Math.random() * 15 + 5;
+                const vx = Math.cos(angle) * speed, vy = Math.sin(angle) * speed;
+                let op = 1;
+                function move() {
+                    if (op <= 0) { p.remove(); return; }
+                    p.style.left = (parseFloat(p.style.left) + vx * op) + 'px';
+                    p.style.top = (parseFloat(p.style.top) + vy * op) + 'px';
+                    op -= 0.03; p.style.opacity = op;
+                    requestAnimationFrame(move);
+                }
+                move();
+            }
+        }
+
+        function varStyle(name) { return getComputedStyle(document.documentElement).getPropertyValue(name); }
+
+        function spawn() {
+            const text = input.value.trim() || "SIGNAL_LOST";
+            const bug = document.createElement('div');
+            bug.className = 'bug';
+            bug.innerText = ">> " + text;
+            board.appendChild(bug);
+
+            let bx = Math.random() * (board.clientWidth - 150), by = Math.random() * (board.clientHeight - 50);
+            let dx = (Math.random() - 0.5) * 4, dy = (Math.random() - 0.5) * 4;
+
+            function step() {
+                if(!bug.parentElement) return;
+                bx += dx; by += dy;
+                if(bx <= 0 || bx + bug.offsetWidth >= board.clientWidth) dx *= -1;
+                if(by <= 0 || by + bug.offsetHeight >= board.clientHeight) dy *= -1;
+                bug.style.left = bx + "px"; bug.style.top = by + "px";
+                requestAnimationFrame(step);
+            }
+            step();
+
+            bug.onmousedown = (e) => {
+                e.stopPropagation();
+                score++; scoreEl.innerText = score;
+                explode(bx + bug.offsetWidth/2, by + bug.offsetHeight/2);
+                screen.classList.remove('hit-flash'); void screen.offsetWidth; screen.classList.add('hit-flash');
+                bug.remove();
+            };
+        }
+
+        // ⌨️ 엔터 연타 및 유지 대응
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                spawn();
+                // 연타 시 시각적 피드백 (버튼 눌림)
+                spawnBtn.style.background = '#fff';
+                setTimeout(() => spawnBtn.style.background = '', 50);
+            }
+        });
+
+        spawnBtn.onclick = () => { spawn(); input.focus(); };
+    </script>
+</body>
+</html>
